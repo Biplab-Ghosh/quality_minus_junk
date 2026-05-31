@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(cd \"e:\\PyCharm Projects\\quality_minus_junk\\src\"*)"
+    ]
+  }
+}

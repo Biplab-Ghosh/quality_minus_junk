@@ -1,0 +1,47 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# QARP Screener — Configuration
+# Edit this file, then run:  python main.py
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Universe ──────────────────────────────────────────────────────────────────
+universe:
+  source: sp500_top100    # "sp500_top100" | "sp600" | "custom" (use tickers below)
+  custom_tickers: []      # Only used when source = "custom"
+  #   e.g. ["AAPL", "MSFT", "NVDA", "AMZN"]
+
+# ── QARP Signal ───────────────────────────────────────────────────────────────
+qarp:
+  n: 1.0                  # Quality weight: QARP = n × Quality − z(P/B)
+                          # n=1 → equal weight | n>1 → quality-heavy | n<1 → price-heavy
+  top_n: 20               # Top N stocks to highlight in terminal and run DCF on
+
+# ── DCF Model ─────────────────────────────────────────────────────────────────
+dcf:
+  stage_years: 5          # Years in high-growth stage 1
+  terminal_growth: 0.02   # Long-run terminal growth rate (stage 2)
+  risk_free: auto         # "auto" = live 10-yr Treasury (^TNX) | or set e.g. 0.045
+  market_risk_premium: 0.055
+  min_growth: -0.10       # Clamp on stage-1 growth estimate
+  max_growth: 0.25
+  default_discount_rate: 0.12   # Fallback if beta unavailable
+  # ⚠ REQUIRED: Replace with your info — SEC requires a descriptive User-Agent
+  sec_user_agent: "Biplab Ghosh biplab.ghosh2003@gmail.com"
+
+# ── Valuation Labels ──────────────────────────────────────────────────────────
+valuation:
+  strong_buy_threshold:  0.30   # MoS ≥ 30%
+  buy_threshold:         0.10   # MoS ≥ 10%
+  fair_threshold:       -0.10   # MoS ≥ -10%
+  overvalued_threshold: -0.30   # MoS ≥ -30%
+  # Below overvalued_threshold → "Avoid"
+
+# ── Output ────────────────────────────────────────────────────────────────────
+output:
+  csv_file: qarp_results.csv    # Full results CSV (all scored stocks)
+  top_n_display: 20             # Rows to show in terminal summary
+
+# ── Caching ───────────────────────────────────────────────────────────────────
+cache:
+  dir: ./cache
+  yfinance_ttl_hours: 24        # Re-fetch yfinance data after N hours
+  sec_ttl_days: 7               # Re-fetch SEC facts after N days
